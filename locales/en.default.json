@@ -1,0 +1,5 @@
+{
+  "general": { "accessibility": { "skip_to_content": "Skip to content" } },
+  "products": { "product": { "add_to_cart": "Add to bag", "sold_out": "Sold out" } },
+  "sections": { "header": { "menu": "Menu" }, "footer": { "newsletter": "Newsletter" } }
+}

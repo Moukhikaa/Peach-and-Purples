@@ -1,0 +1,17 @@
+<section class="page-width">
+  <h1 class="page-title">{{ section.settings.heading | escape }}</h1>
+  {% if cart.item_count > 0 %}
+    {% form 'cart', cart %}
+      {% for item in cart.items %}
+        <article class="cart-item">
+          <a href="{{ item.url }}">{% if item.image %}{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: item.image.alt | default: item.product.title | escape }}{% endif %}</a>
+          <div><h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2><p>{{ item.final_price | money }}</p>{% unless item.product.has_only_default_variant %}<p>{{ item.variant.title | escape }}</p>{% endunless %}<a class="product-category" href="{{ routes.cart_change_url }}?id={{ item.key }}&amp;quantity=0">Remove</a></div>
+          <div><label class="visually-hidden" for="CartQty-{{ forloop.index }}">Quantity</label><input id="CartQty-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0"></div>
+        </article>
+      {% endfor %}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 0"><button class="button-primary" type="submit" name="update">Update bag</button><strong>{{ cart.total_price | money }}</strong></div>
+      <button class="button-primary" type="submit" name="checkout">Checkout</button>
+    {% endform %}
+  {% else %}<p class="empty-copy">Your bag is currently empty.</p><a class="button-primary" href="{{ routes.all_products_collection_url }}">Continue shopping</a>{% endif %}
+</section>
+{% schema %}{ "name": "Shopping bag", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Your bag" }] }{% endschema %}

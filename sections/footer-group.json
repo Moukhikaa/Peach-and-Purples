@@ -1,0 +1,21 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "about_heading": "About Peach & Purples",
+        "about_text": "A craft passed through generations, with thoughtful details made to be worn and loved.",
+        "know_heading": "Know us",
+        "care_heading": "Customer care",
+        "newsletter_heading": "Newsletter",
+        "newsletter_text": "Sign up to our newsletter to receive exclusive offers.",
+        "subscribe_label": "Subscribe",
+        "brand_name": "PEACH & PURPLES",
+        "credit": "Powered by Shopify"
+      }
+    }
+  },
+  "order": ["footer"]
+}

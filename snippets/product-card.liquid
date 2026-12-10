@@ -1,0 +1,10 @@
+<article class="product-card">
+  <a class="product-link" href="{{ card_product.url }}">
+    <div class="product-media">
+      {% if card_product.featured_image %}{{ card_product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '320, 480, 640, 800', alt: card_product.featured_image.alt | default: card_product.title | escape }}{% endif %}
+      {% unless card_product.available %}<span class="product-badge">Sold out</span>{% endunless %}
+    </div>
+    <div class="product-info"><span>{{ card_product.title | escape }}</span><span class="price">{% if card_product.price_varies %}From {% endif %}{{ card_product.price_min | money }}</span></div>
+  </a>
+  {% if card_product.vendor != blank %}<p class="product-category">{{ card_product.vendor | escape }}</p>{% endif %}
+</article>

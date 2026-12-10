@@ -1,0 +1,284 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+<section class="product-page" data-product-section="{{ section.id }}" style="--product-accent: {{ settings.color_cocoa }};">
+  <div class="product-page__frame">
+    {% if section.settings.show_breadcrumbs %}
+      <nav class="product-breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        {% assign first_collection = product.collections | first %}
+        {% if first_collection != blank %}
+          <a href="{{ first_collection.url }}">{{ first_collection.title | escape }}</a>
+          <span aria-hidden="true">/</span>
+        {% else %}
+          <a href="{{ routes.all_products_collection_url }}">Shop</a>
+          <span aria-hidden="true">/</span>
+        {% endif %}
+        <span aria-current="page">{{ product.title | escape }}</span>
+      </nav>
+    {% endif %}
+
+    <div class="product-page__layout">
+      <div class="product-page__gallery" aria-label="{{ product.title | escape }} images">
+        {% if product.media.size > 0 %}
+          {% for media in product.media %}
+            <div class="product-page__media{% if forloop.first and product.media.size == 1 %} product-page__media--single{% endif %}" data-product-media="{{ media.id }}">
+              {% case media.media_type %}
+                {% when 'image' %}
+                  {{ media.preview_image | image_url: width: 1800 | image_tag: class: 'product-page__image', loading: 'lazy', widths: '600, 900, 1200, 1500, 1800', alt: media.alt | default: product.title | escape }}
+                {% when 'video' %}
+                  {{ media | media_tag: controls: true, preload: 'metadata' }}
+                {% when 'external_video' %}
+                  {{ media | external_video_tag }}
+                {% else %}
+                  {% if media.preview_image %}
+                    {{ media.preview_image | image_url: width: 1500 | image_tag: class: 'product-page__image', loading: 'lazy', alt: media.alt | default: product.title | escape }}
+                  {% endif %}
+              {% endcase %}
+            </div>
+          {% endfor %}
+        {% elsif product.featured_image %}
+          <div class="product-page__media product-page__media--single">
+            {{ product.featured_image | image_url: width: 1800 | image_tag: class: 'product-page__image', loading: 'eager', widths: '600, 900, 1200, 1500, 1800', alt: product.featured_image.alt | default: product.title | escape }}
+          </div>
+        {% else %}
+          <div class="product-page__media product-page__media--single">
+            {{ 'product-1' | placeholder_svg_tag: 'product-page__image product-page__placeholder' }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="product-page__info">
+        {% if section.settings.eyebrow != blank %}
+          <p class="product-page__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        {% if section.settings.show_vendor and product.vendor != blank %}
+          <p class="product-page__vendor">{{ product.vendor | escape }}</p>
+        {% endif %}
+        <h1 class="product-page__title">{{ product.title | escape }}</h1>
+
+        <div class="product-page__price-row">
+          <p class="product-page__price" id="ProductPrice-{{ section.id }}">{{ current_variant.price | money }}</p>
+          <s class="product-page__compare-price" id="ProductComparePrice-{{ section.id }}"{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>
+            {% if current_variant.compare_at_price > current_variant.price %}{{ current_variant.compare_at_price | money }}{% endif %}
+          </s>
+          {% if section.settings.show_tax_note %}
+            <span class="product-page__tax-note">{{ section.settings.tax_note | escape }}</span>
+          {% endif %}
+        </div>
+
+        {% if section.settings.reviews_link_label != blank %}
+          <a class="product-page__reviews-link" href="#product-reviews" aria-label="{{ section.settings.reviews_link_label | escape }}" aria-controls="product-reviews">
+            <span aria-hidden="true">↓</span>
+            {{ section.settings.reviews_link_label | escape }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.show_intro and product.description != blank %}
+          <div class="product-page__intro">{{ product.description | strip_html | truncate: 190 | escape }}</div>
+        {% endif %}
+
+        {% for block in section.blocks %}
+          {% if block.type == 'benefit' and block.settings.text != blank %}
+            <p class="product-page__benefit" {{ block.shopify_attributes }}>
+              <span class="product-page__benefit-mark" aria-hidden="true">✓</span>
+              {{ block.settings.text | escape }}
+            </p>
+          {% endif %}
+        {% endfor %}
+
+        {% form 'product', product, class: 'product-page__form' %}
+          {% unless product.has_only_default_variant %}
+            <div class="product-page__options">
+              {% for option in product.options_with_values %}
+                <fieldset class="product-page__option" data-option-group data-option-index="{{ option.position | minus: 1 }}" data-option-name="{{ option.name | downcase | escape }}">
+                  <legend>
+                    <span>{{ option.name | escape }}</span>
+                    {% if option.name == 'Size' and section.settings.size_guide_page != blank %}
+                      <a href="{{ section.settings.size_guide_page.url }}" class="product-page__size-guide">{{ section.settings.size_guide_label | escape }}</a>
+                    {% endif %}
+                  </legend>
+                  <div class="product-page__option-values{% if option.name == 'Color' %} product-page__option-values--colors{% endif %}">
+                    {% for option_value in option.values %}
+                      {% assign option_input_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0 %}
+                      {% assign option_value_color = '#d3c9bd' %}
+                      {% if option.name == 'Color' %}
+                        {% assign normalized_color_name = option_value.name | downcase %}
+                        {% if normalized_color_name contains 'teal' %}
+                          {% assign option_value_color = '#0c5965' %}
+                        {% elsif normalized_color_name contains 'navy' or normalized_color_name contains 'blue' %}
+                          {% assign option_value_color = '#1b2d50' %}
+                        {% elsif normalized_color_name contains 'green' %}
+                          {% assign option_value_color = '#3e6046' %}
+                        {% elsif normalized_color_name contains 'pink' %}
+                          {% assign option_value_color = '#d894a8' %}
+                        {% elsif normalized_color_name contains 'black' %}
+                          {% assign option_value_color = '#171615' %}
+                        {% elsif normalized_color_name contains 'ivory' or normalized_color_name contains 'white' %}
+                          {% assign option_value_color = '#f1eee5' %}
+                        {% endif %}
+                      {% endif %}
+                      <input
+                        class="product-page__option-input"
+                        id="Option-{{ option_input_id }}"
+                        type="radio"
+                        name="option-{{ section.id }}-{{ option.position }}"
+                        value="{{ option_value.name | escape }}"
+                        data-option-input
+                        {% if option_value.selected %}checked{% endif %}
+                      >
+                      <label
+                        class="product-page__option-label{% if option.name == 'Color' %} product-page__option-label--color{% endif %}{% unless option_value.available %} is-unavailable{% endunless %}"
+                        for="Option-{{ option_input_id }}"
+                        aria-label="{{ option_value.name | escape }}{% unless option_value.available %} — sold out{% endunless %}" title="{{ option_value.name | escape }}"
+                      >
+                        {% if option.name == 'Color' %}
+                          <span class="product-page__color-dot" aria-hidden="true" style="--option-color: {{ option_value_color }}"></span>
+                        {% else %}
+                          {{ option_value.name | escape }}
+                        {% endif %}
+                      </label>
+                    {% endfor %}
+                  </div>
+                </fieldset>
+              {% endfor %}
+            </div>
+          {% endunless %}
+
+          <label class="visually-hidden" for="Variant-{{ section.id }}">Choose a product option</label>
+          <select
+            class="visually-hidden"
+            id="Variant-{{ section.id }}"
+            name="id"
+            data-variant-select
+            data-price-target="#ProductPrice-{{ section.id }}"
+            data-compare-target="#ProductComparePrice-{{ section.id }}"
+            data-button-target="#AddToCart-{{ section.id }}" data-checkout-target="#DynamicCheckout-{{ section.id }}"
+          >
+            {% for variant in product.variants %}
+              <option
+                value="{{ variant.id }}"
+                data-price-label="{{ variant.price | money | escape }}"
+                data-compare-price-label="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}"
+                data-option1="{{ variant.option1 | escape }}"
+                data-option2="{{ variant.option2 | escape }}"
+                data-option3="{{ variant.option3 | escape }}"
+                data-media-id="{% if variant.featured_media %}{{ variant.featured_media.id }}{% endif %}"
+                data-available="{{ variant.available }}"
+                {% if variant.id == current_variant.id %}selected{% endif %}
+              >{{ variant.title | escape }}</option>
+            {% endfor %}
+          </select>
+
+          {% if section.settings.show_quantity %}
+            <div class="product-page__quantity">
+              <label for="Quantity-{{ section.id }}">{{ section.settings.quantity_label | escape }}</label>
+              <input id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1">
+            </div>
+          {% endif %}
+
+          <button
+            id="AddToCart-{{ section.id }}"
+            class="product-page__submit"
+            type="submit"
+            name="add"
+            data-add-label="{{ section.settings.add_label | escape }}"
+            data-sold-label="{{ section.settings.sold_label | escape }}"
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            {% if current_variant.available %}{{ section.settings.add_label | escape }}{% else %}{{ section.settings.sold_label | escape }}{% endif %}
+          </button>
+
+          {% if section.settings.show_dynamic_checkout %}
+            <div id="DynamicCheckout-{{ section.id }}" class="product-page__dynamic-checkout"{% unless current_variant.available %} hidden{% endunless %}>{{ form | payment_button }}</div>
+          {% endif %}
+
+          {% if form.errors %}
+            <div class="product-page__form-message" role="alert">{{ form.errors | default_errors }}</div>
+          {% endif %}
+          {% if form.posted_successfully? %}
+            <p class="product-page__form-message" role="status">{{ section.settings.success_message | escape }}</p>
+          {% endif %}
+        {% endform %}
+
+        {% if section.settings.show_shipping_note and section.settings.shipping_note != blank %}
+          <p class="product-page__shipping-note">
+            <span aria-hidden="true">✦</span>
+            {{ section.settings.shipping_note | escape }}
+          </p>
+        {% endif %}
+
+        {% if section.settings.show_sku and current_variant.sku != blank %}
+          <p class="product-page__sku">{{ section.settings.sku_label | escape }}: {{ current_variant.sku | escape }}</p>
+        {% endif %}
+
+        <div class="product-page__accordions">
+          {% if section.settings.show_description and product.description != blank %}
+            <details class="product-page__accordion">
+              <summary>{{ section.settings.description_heading | escape }}<span aria-hidden="true">+</span></summary>
+              <div class="product-page__accordion-content rte">{{ product.description }}</div>
+            </details>
+          {% endif %}
+          {% for block in section.blocks %}
+            {% if block.type == 'accordion' and block.settings.heading != blank %}
+              <details class="product-page__accordion" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.heading | escape }}<span aria-hidden="true">+</span></summary>
+                <div class="product-page__accordion-content rte">{{ block.settings.content }}</div>
+              </details>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product details",
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Small heading above product name", "default": "PEACH & PURPLES" },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show brand/vendor", "default": false },
+    { "type": "checkbox", "id": "show_intro", "label": "Show short description", "default": true },
+    { "type": "checkbox", "id": "show_tax_note", "label": "Show price note", "default": true },
+    { "type": "text", "id": "tax_note", "label": "Price note", "default": "+ shipping" },
+    { "type": "text", "id": "reviews_link_label", "label": "Reviews link label", "default": "Read customer reviews" },
+    { "type": "page", "id": "size_guide_page", "label": "Size guide page" },
+    { "type": "text", "id": "size_guide_label", "label": "Size guide link text", "default": "Size Chart" },
+    { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+    { "type": "text", "id": "quantity_label", "label": "Quantity label", "default": "Quantity" },
+    { "type": "text", "id": "add_label", "label": "Add to cart button label", "default": "Add to bag" },
+    { "type": "text", "id": "sold_label", "label": "Unavailable button label", "default": "Sold out" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show accelerated checkout button", "default": true },
+    { "type": "text", "id": "success_message", "label": "Added to cart message", "default": "Added to your bag." },
+    { "type": "checkbox", "id": "show_shipping_note", "label": "Show shipping note", "default": true },
+    { "type": "text", "id": "shipping_note", "label": "Shipping note", "default": "Shipping charges are additional." },
+    { "type": "checkbox", "id": "show_sku", "label": "Show variant SKU", "default": false },
+    { "type": "text", "id": "sku_label", "label": "SKU label", "default": "SKU" },
+    { "type": "checkbox", "id": "show_description", "label": "Show product description accordion", "default": true },
+    { "type": "text", "id": "description_heading", "label": "Product description heading", "default": "Product details" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Product highlight",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Highlight text", "default": "Add a product highlight" }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Information row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "More information" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Add details here.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    { "name": "Product details" }
+  ]
+}
+{% endschema %}
+

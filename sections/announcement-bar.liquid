@@ -1,0 +1,17 @@
+<div class="announcement-bar" role="region" aria-label="Store announcement">
+  <p>{{ section.settings.message | escape }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Announcement text",
+      "default": "Pre-orders open on *** | Pan India shipping | International shipping"
+    }
+  ]
+}
+{% endschema %}

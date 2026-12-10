@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Theme settings",
+    "settings": [
+      { "type": "header", "content": "Brand colours" },
+      { "type": "color", "id": "color_paper", "label": "Primary background", "default": "#FFFCF9" },
+      { "type": "color", "id": "color_paper_deep", "label": "Sections background", "default": "#F8F0ED" },
+      { "type": "color", "id": "color_announcement", "label": "Announcement bar", "default": "#A64D68" },
+      { "type": "color", "id": "color_cocoa", "label": "Buttons and accents", "default": "#A64D68" },
+      { "type": "color", "id": "color_rose", "label": "Decorative accents", "default": "#E9C9CE" },
+      { "type": "color", "id": "color_sage", "label": "Accent backgrounds", "default": "#F5E8E6" },
+      { "type": "color", "id": "color_highlight", "label": "Soft highlights and icon hover", "default": "#EAD9D9" },
+      { "type": "color", "id": "color_button_hover", "label": "Button hover background", "default": "#893C55" },
+      { "type": "color", "id": "color_peach_action", "label": "Header hover and Contact Us", "default": "#E9C9CE" },
+      { "type": "color", "id": "color_sticky_footer", "label": "Scrolled header background", "default": "#FBF9F6" },
+      { "type": "color", "id": "color_footer_background", "label": "Scrolled footer background", "default": "#F5E8E6" },
+      { "type": "color", "id": "color_ink", "label": "Headings and text", "default": "#432632" },
+      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#765663" },
+      { "type": "color", "id": "color_line", "label": "Borders", "default": "#EAD9D9" },
+      { "type": "header", "content": "Typography" },
+      { "type": "select", "id": "type_serif", "label": "Editorial heading style", "default": "Georgia", "options": [ { "value": "Georgia", "label": "Georgia" }, { "value": "Times New Roman", "label": "Times New Roman" }, { "value": "Bodoni MT", "label": "Bodoni" } ] },
+      { "type": "select", "id": "type_sans", "label": "Body and navigation style", "default": "Arial", "options": [ { "value": "Arial", "label": "Arial" }, { "value": "Trebuchet MS", "label": "Trebuchet" }, { "value": "Helvetica", "label": "Helvetica" } ] },
+      { "type": "header", "content": "Contact" },
+      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "Country code and number only, for example 919876543210. Shown on the home page." },
+      { "type": "text", "id": "footer_email", "label": "Contact email" },
+      { "type": "text", "id": "footer_phone", "label": "Contact phone" },
+      { "type": "url", "id": "instagram_url", "label": "Instagram profile" },
+      { "type": "url", "id": "youtube_url", "label": "YouTube profile" }
+    ]
+  }
+]

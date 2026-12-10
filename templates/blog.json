@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "main-blog", "settings": { "articles_per_page": 8 } } }, "order": ["main"] }

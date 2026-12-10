@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_breadcrumbs": true,
+        "eyebrow": "PEACH & PURPLES",
+        "show_vendor": false,
+        "show_intro": false,
+        "show_tax_note": true,
+        "tax_note": "+ shipping",
+        "reviews_link_label": "Read customer reviews",
+        "size_guide_page": "",
+        "size_guide_label": "Size Chart",
+        "show_quantity": false,
+        "quantity_label": "Quantity",
+        "add_label": "Add to bag",
+        "sold_label": "Sold out",
+        "show_dynamic_checkout": true,
+        "success_message": "Added to your bag.",
+        "show_shipping_note": true,
+        "shipping_note": "Shipping charges are additional.",
+        "show_sku": false,
+        "sku_label": "SKU",
+        "show_description": true,
+        "description_heading": "Product details"
+      }
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "eyebrow": "A NOTE FROM OUR CUSTOMERS",
+        "heading": "Customer reviews",
+        "intro": "Thoughts from the people who wear Peach & Purples.",
+        "show_rating_summary": true,
+        "show_empty_state": true,
+        "empty_state": "No reviews yet. Be the first to share your experience.",
+        "verified_label": "Verified purchase",
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews"
+  ]
+}

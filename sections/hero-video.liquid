@@ -1,0 +1,26 @@
+<section class="hero" id="top" aria-label="{{ section.settings.accessible_label | escape }}" data-section-id="{{ section.id }}">
+  {% if section.settings.video != blank %}{{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, preload: 'auto', class: 'hero-video' }}
+  {% elsif section.settings.fallback_video_url != blank %}<video class="hero-video" autoplay muted loop playsinline preload="auto" aria-label="Campaign background video"><source src="{{ section.settings.fallback_video_url | escape }}" type="video/mp4"></video>
+  {% elsif section.settings.image != blank %}{{ section.settings.image | image_url: width: 2400 | image_tag: class: 'hero-image', loading: 'eager', alt: section.settings.image.alt | default: section.settings.accessible_label | escape }}{% endif %}
+  <div class="hero-content">
+    {% if section.settings.heading != blank %}<h1>{{ section.settings.heading | escape | newline_to_br }}</h1>{% endif %}
+    {% if section.settings.description != blank %}<div class="hero-copy">{{ section.settings.description | escape | newline_to_br }}</div>{% endif %}
+    {% if section.settings.button_label != blank and section.settings.button_link != blank %}<a class="hero-cta" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}<span aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Campaign video hero",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Hero video", "info": "Choose or upload a campaign video in Shopify Files. It will autoplay muted and loop." },
+    { "type": "text", "id": "fallback_video_url", "label": "Optional sample video URL", "default": "https://videos.pexels.com/video-files/35764320/15163423_2560_1440_50fps.mp4", "info": "Replace this sample URL when your campaign film is ready, or select an uploaded Shopify video above." },
+    { "type": "image_picker", "id": "image", "label": "Fallback image" },
+    { "type": "text", "id": "accessible_label", "label": "Accessible description", "default": "Peach & Purples campaign" },
+    { "type": "textarea", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "description", "label": "Description" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Campaign video hero" }]
+}
+{% endschema %}
